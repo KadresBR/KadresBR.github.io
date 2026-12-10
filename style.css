@@ -330,3 +330,104 @@ footer p {
         font-size: 30px;
     }
 }
+/* PAINEL DO CASAL */
+
+.couple-hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #fff0f5, #ffe0ed);
+}
+
+.couple-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 6vw, 55px);
+    color: #d94c86;
+    margin-bottom: 15px;
+}
+
+.couple-hero > p {
+    color: #987b89;
+}
+
+.counter-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: white;
+    max-width: 400px;
+    margin: 35px auto 0;
+    padding: 30px;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px #d98aaa20;
+}
+
+.counter-card span,
+.counter-card small {
+    color: #987b89;
+}
+
+.counter-card strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: #d94c86;
+}
+
+.dashboard-section {
+    padding: 75px 8%;
+    text-align: center;
+}
+
+.dashboard-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+}
+
+.dashboard-section > p {
+    color: #987b89;
+    margin-top: 10px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    margin-top: 40px;
+}
+
+.dashboard-card {
+    background: white;
+    border: 1px solid #f7e0e9;
+    border-radius: 22px;
+    padding: 30px 22px;
+    box-shadow: 0 8px 25px #d98aaa12;
+}
+
+.dashboard-card button {
+    background: #ec70a2;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    margin-top: 20px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.dashboard-card button:hover {
+    background: #d94c86;
+}
+
+.dashboard-card h3 {
+    font-family: 'Playfair Display', serif;
+    margin: 12px 0;
+}
+
+.dashboard-card p {
+    color: #987b89;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.dashboard-card .card-icon {
+    font-size: 40px;
+}
