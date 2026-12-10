@@ -79,9 +79,25 @@
         <p>Momentos que merecem ser eternizados.</p>
 
         <div class="gallery-upload">
-            <label for="photoInput" class="upload-button">
-                + Adicionar fotografias
-            </label>
+
+    <button
+        type="button"
+        onclick="document.getElementById('photoInput').click()"
+        style="
+            display: inline-block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            background: #ec70a2;
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+        "
+    >
+        + Adicionar fotografias
+    </button>
 
             <input
                 type="file"
