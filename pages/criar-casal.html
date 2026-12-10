@@ -1,86 +1,78 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Criar nosso cantinho ❤️</title>
+    <title>Criar nosso cantinho ♡</title>
     <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 
-    <header class="header">
-        <a href="../index.html" class="logo">♡ Nosso Cantinho</a>
-        <a href="../index.html" class="login">Voltar</a>
-    </header>
+<header class="header">
+    <a href="../index.html" class="logo">♡ Nosso Cantinho</a>
+    <a href="entrar.html">Entrar</a>
+</header>
 
-    <main class="create-page">
+<main class="form-page">
 
-        <div class="create-container">
+    <section class="form-container">
 
-            <div class="heart-decoration">♡</div>
+        <h1>Vamos começar? ♡</h1>
 
-            <span class="tag">UM NOVO CAPÍTULO COMEÇA</span>
+        <p>Contem um pouquinho sobre a história de vocês.</p>
 
-            <h1>Vamos criar o cantinho de vocês?</h1>
+        <form id="coupleForm">
 
-            <p class="description">
-                Contem um pouquinho sobre essa história
-                que merece ser guardada.
-            </p>
+            <div class="form-group">
+                <label for="nameOne">Seu nome</label>
+                <input
+                    type="text"
+                    id="nameOne"
+                    placeholder="Digite seu nome"
+                    maxlength="40"
+                    required
+                >
+            </div>
 
-            <form id="coupleForm">
+            <div class="form-group">
+                <label for="nameTwo">Nome da pessoa amada</label>
+                <input
+                    type="text"
+                    id="nameTwo"
+                    placeholder="Digite o nome"
+                    maxlength="40"
+                    required
+                >
+            </div>
 
-                <div class="form-group">
-                    <label for="nameOne">Seu nome</label>
-                    <input
-                        type="text"
-                        id="nameOne"
-                        placeholder="Como podemos te chamar?"
-                        required
-                    >
-                </div>
+            <div class="form-group">
+                <label for="relationshipDate">Data em que começaram a namorar</label>
+                <input
+                    type="date"
+                    id="relationshipDate"
+                    required
+                >
+            </div>
 
-                <div class="form-group">
-                    <label for="nameTwo">Nome da pessoa amada</label>
-                    <input
-                        type="text"
-                        id="nameTwo"
-                        placeholder="Nome do seu amor"
-                        required
-                    >
-                </div>
+            <button type="submit" class="button primary">
+                Criar nosso cantinho ♡
+            </button>
 
-                <div class="form-group">
-                    <label for="relationshipDate">
-                        Quando começou essa história?
-                    </label>
-                    <input
-                        type="date"
-                        id="relationshipDate"
-                        required
-                    >
-                </div>
+        </form>
 
-                <button type="submit" class="button primary create-button">
-                    Criar nosso cantinho ♡
-                </button>
-
-            </form>
-
-            <p class="privacy-note">
-                ♡ Um espaço especial para guardar boas lembranças.
-            </p>
-
+        <div class="form-link">
+            Já possui um espaço?
+            <a href="entrar.html">Entrar</a>
         </div>
 
-    </main>
+        <div class="notice">
+            Esta versão salva as informações neste navegador.
+        </div>
 
-    <footer>
-        Feito com ♡ para histórias que merecem ser lembradas.
-    </footer>
+    </section>
 
-    <script src="../script.js"></script>
+</main>
 
+<script src="../script.js"></script>
 </body>
 </html>
