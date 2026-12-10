@@ -431,3 +431,86 @@ footer p {
 .dashboard-card .card-icon {
     font-size: 40px;
 }
+/* GALERIA DE FOTOGRAFIAS */
+
+.gallery-section {
+    padding: 70px 8%;
+    text-align: center;
+    background: #fff8fb;
+}
+
+.gallery-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    color: #553344;
+}
+
+.gallery-section > p {
+    color: #987b89;
+    margin-top: 10px;
+}
+
+.gallery-upload {
+    margin: 28px 0;
+}
+
+.upload-button {
+    display: inline-block;
+    padding: 14px 24px;
+    background: #ec70a2;
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.upload-button:hover {
+    background: #d94c86;
+    transform: translateY(-2px);
+}
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.photo-item {
+    background: white;
+    padding: 9px;
+    border-radius: 16px;
+    box-shadow: 0 8px 22px #d98aaa18;
+}
+
+.photo-item img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px;
+}
+
+.photo-item button {
+    margin-top: 9px;
+    border: 0;
+    border-radius: 18px;
+    padding: 8px 13px;
+    background: #fff0f5;
+    color: #d94c86;
+    cursor: pointer;
+}
+
+.empty-gallery {
+    grid-column: 1 / -1;
+    padding: 35px;
+    border: 1px dashed #edb8cd;
+    border-radius: 18px;
+    color: #987b89;
+}
+
+.empty-gallery span {
+    font-size: 35px;
+    color: #ec70a2;
+}
