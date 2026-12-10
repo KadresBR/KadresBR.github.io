@@ -122,3 +122,137 @@ function sairDoCantinho() {
         window.location.href = "../index.html";
     }
 }
+// GALERIA DE FOTOGRAFIAS
+
+const photoInput = document.getElementById("photoInput");
+const photoGallery = document.getElementById("photoGallery");
+
+if (photoInput && photoGallery) {
+
+    let photos = JSON.parse(
+        localStorage.getItem("nossoCantinhoFotos") || "[]"
+    );
+
+    function savePhotos() {
+        localStorage.setItem(
+            "nossoCantinhoFotos",
+            JSON.stringify(photos)
+        );
+    }
+
+    function renderGallery() {
+        photoGallery.innerHTML = "";
+
+        if (photos.length === 0) {
+            photoGallery.innerHTML = `
+                <div class="empty-gallery">
+                    <span>♡</span>
+                    <p>Suas lembranças aparecerão aqui.</p>
+                </div>
+            `;
+            return;
+        }
+
+        photos.forEach((photo) => {
+            const item = document.createElement("div");
+            item.className = "photo-item";
+
+            const img = document.createElement("img");
+            img.src = photo.image;
+            img.alt = "Fotografia do casal";
+
+            const removeButton = document.createElement("button");
+            removeButton.textContent = "Excluir fotografia";
+
+            removeButton.addEventListener("click", () => {
+                photos = photos.filter(p => p.id !== photo.id);
+                savePhotos();
+                renderGallery();
+            });
+
+            item.appendChild(img);
+            item.appendChild(removeButton);
+            photoGallery.appendChild(item);
+        });
+    }
+
+    function compressImage(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+
+            reader.onload = () => {
+                const image = new Image();
+
+                image.onload = () => {
+                    const canvas = document.createElement("canvas");
+
+                    const scale = Math.min(
+                        1,
+                        1000 / Math.max(image.width, image.height)
+                    );
+
+                    canvas.width = image.width * scale;
+                    canvas.height = image.height * scale;
+
+                    const context = canvas.getContext("2d");
+
+                    context.drawImage(
+                        image,
+                        0,
+                        0,
+                        canvas.width,
+                        canvas.height
+                    );
+
+                    resolve(
+                        canvas.toDataURL("image/jpeg", 0.72)
+                    );
+                };
+
+                image.onerror = reject;
+                image.src = reader.result;
+            };
+
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+        });
+    }
+
+    photoInput.addEventListener("change", async () => {
+        const files = Array.from(photoInput.files);
+
+        for (const file of files) {
+            if (!file.type.startsWith("image/")) continue;
+
+            try {
+                const compressed = await compressImage(file);
+
+                const newPhoto = {
+                    id: Date.now() + Math.random(),
+                    image: compressed
+                };
+
+                photos.push(newPhoto);
+
+                try {
+                    savePhotos();
+                } catch (error) {
+                    photos.pop();
+
+                    alert(
+                        "O armazenamento está cheio. Tente adicionar menos fotografias."
+                    );
+                    break;
+                }
+
+            } catch (error) {
+                alert("Não foi possível carregar uma das fotografias.");
+            }
+        }
+
+        photoInput.value = "";
+        renderGallery();
+    });
+
+    renderGallery();
+}
