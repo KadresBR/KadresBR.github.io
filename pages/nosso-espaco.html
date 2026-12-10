@@ -17,7 +17,6 @@
 
     <section class="couple-hero">
         <span class="tag">NOSSA HISTÓRIA DE AMOR</span>
-
         <div class="heart-decoration">♡</div>
 
         <h1 id="coupleNames">Você & Seu Amor</h1>
@@ -41,7 +40,6 @@
                 <div class="card-icon">📸</div>
                 <h3>Nossa galeria</h3>
                 <p>Uma coleção dos nossos momentos favoritos.</p>
-                
             </article>
 
             <article class="dashboard-card">
@@ -74,15 +72,34 @@
         </div>
     </section>
 
-    </section>
-
     <section class="gallery-section">
 
-        <!-- conteúdo da galeria -->
+        <h2>Nossas fotografias ♡</h2>
+
+        <p>Momentos que merecem ser eternizados.</p>
+
+        <div class="gallery-upload">
+            <label for="photoInput" class="upload-button">
+                + Adicionar fotografias
+            </label>
+
+            <input
+                type="file"
+                id="photoInput"
+                accept="image/*"
+                multiple
+                hidden
+            >
+        </div>
+
+        <div id="photoGallery" class="photo-gallery">
+            <div class="empty-gallery">
+                <span>♡</span>
+                <p>Suas lembranças aparecerão aqui.</p>
+            </div>
+        </div>
 
     </section>
-
-</main>
 
 </main>
 
