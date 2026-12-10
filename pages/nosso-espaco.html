@@ -4,8 +4,91 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nosso Cantinho ❤️</title>
+
     <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .gallery-section {
+            padding: 65px 8%;
+            text-align: center;
+            background: #fff8fb;
+        }
+
+        .gallery-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            color: #553344;
+        }
+
+        .gallery-section p {
+            color: #987b89;
+            margin-top: 12px;
+        }
+
+        .gallery-upload {
+            margin: 30px auto;
+        }
+
+        #photoInput {
+            display: none;
+        }
+
+        #addPhotosButton {
+            display: inline-block;
+            padding: 16px 28px;
+            background: #ec70a2;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #addPhotosButton:active {
+            background: #d94c86;
+        }
+
+        #photoGallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 18px;
+            margin-top: 30px;
+        }
+
+        .photo-item {
+            background: white;
+            padding: 10px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px #d98aaa22;
+        }
+
+        .photo-item img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .photo-item button {
+            margin-top: 10px;
+            padding: 9px 15px;
+            border: none;
+            border-radius: 20px;
+            background: #fff0f5;
+            color: #d94c86;
+            cursor: pointer;
+        }
+
+        .empty-gallery {
+            grid-column: 1 / -1;
+            padding: 35px;
+            border: 1px dashed #edb8cd;
+            border-radius: 18px;
+        }
+    </style>
 </head>
+
 <body>
 
 <header class="header">
@@ -17,6 +100,7 @@
 
     <section class="couple-hero">
         <span class="tag">NOSSA HISTÓRIA DE AMOR</span>
+
         <div class="heart-decoration">♡</div>
 
         <h1 id="coupleNames">Você & Seu Amor</h1>
@@ -31,6 +115,7 @@
     </section>
 
     <section class="dashboard-section">
+
         <h2>Nossas lembranças ♡</h2>
         <p>Pequenos momentos, grandes histórias.</p>
 
@@ -79,46 +164,26 @@
         <p>Momentos que merecem ser eternizados.</p>
 
         <div class="gallery-upload">
-<button
-    type="button"
-    style="display:block !important; visibility:visible !important; opacity:1 !important; position:relative !important; z-index:9999 !important; margin:25px auto !important; padding:18px 30px !important; background:#ec70a2 !important; color:white !important; border:2px solid #d94c86 !important; border-radius:30px !important; font-size:17px !important;"
-    onclick="document.getElementById('photoInput').click()"
->
-    TESTE - ADICIONAR FOTOGRAFIAS
-</button>
-    <button
-        type="button"
-        onclick="document.getElementById('photoInput').click()"
-        style="
-            display: inline-block !important;
-            visibility: visible !important;
-            opacity: 1 !important;
-            background: #ec70a2;
-            color: white;
-            padding: 15px 25px;
-            border: none;
-            border-radius: 30px;
-            font-size: 16px;
-            cursor: pointer;
-        "
-    >
-        + Adicionar fotografias
-    </button>
+
+            <button type="button" id="addPhotosButton">
+                + Adicionar fotografias
+            </button>
 
             <input
                 type="file"
                 id="photoInput"
                 accept="image/*"
                 multiple
-                hidden
             >
+
         </div>
 
-        <div id="photoGallery" class="photo-gallery">
+        <div id="photoGallery">
+
             <div class="empty-gallery">
-                <span>♡</span>
                 <p>Suas lembranças aparecerão aqui.</p>
             </div>
+
         </div>
 
     </section>
@@ -130,6 +195,143 @@
 </footer>
 
 <script src="../script.js"></script>
+
+<script>
+(function () {
+    const button = document.getElementById("addPhotosButton");
+    const input = document.getElementById("photoInput");
+    const gallery = document.getElementById("photoGallery");
+
+    let photos = [];
+
+    try {
+        photos = JSON.parse(
+            localStorage.getItem("nossoCantinhoFotos") || "[]"
+        );
+    } catch (error) {
+        photos = [];
+    }
+
+    function savePhotos() {
+        try {
+            localStorage.setItem(
+                "nossoCantinhoFotos",
+                JSON.stringify(photos)
+            );
+            return true;
+        } catch (error) {
+            alert("O armazenamento está cheio. Remova algumas fotografias.");
+            return false;
+        }
+    }
+
+    function renderGallery() {
+        gallery.innerHTML = "";
+
+        if (photos.length === 0) {
+            const empty = document.createElement("div");
+            empty.className = "empty-gallery";
+            empty.textContent = "Suas lembranças aparecerão aqui.";
+            gallery.appendChild(empty);
+            return;
+        }
+
+        photos.forEach(function (photo) {
+            const item = document.createElement("div");
+            item.className = "photo-item";
+
+            const img = document.createElement("img");
+            img.src = photo.image;
+            img.alt = "Fotografia do casal";
+
+            const remove = document.createElement("button");
+            remove.textContent = "Excluir fotografia";
+
+            remove.addEventListener("click", function () {
+                photos = photos.filter(function (p) {
+                    return p.id !== photo.id;
+                });
+
+                if (savePhotos()) {
+                    renderGallery();
+                }
+            });
+
+            item.appendChild(img);
+            item.appendChild(remove);
+            gallery.appendChild(item);
+        });
+    }
+
+    button.addEventListener("click", function () {
+        input.click();
+    });
+
+    input.addEventListener("change", async function () {
+        const files = Array.from(input.files);
+
+        for (const file of files) {
+            if (!file.type.startsWith("image/")) continue;
+
+            try {
+                const data = await new Promise(function (resolve, reject) {
+                    const reader = new FileReader();
+
+                    reader.onload = function () {
+                        const img = new Image();
+
+                        img.onload = function () {
+                            const canvas = document.createElement("canvas");
+                            const scale = Math.min(
+                                1,
+                                1000 / Math.max(img.width, img.height)
+                            );
+
+                            canvas.width = img.width * scale;
+                            canvas.height = img.height * scale;
+
+                            const ctx = canvas.getContext("2d");
+
+                            ctx.drawImage(
+                                img, 0, 0,
+                                canvas.width, canvas.height
+                            );
+
+                            resolve(canvas.toDataURL("image/jpeg", 0.72));
+                        };
+
+                        img.onerror = reject;
+                        img.src = reader.result;
+                    };
+
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+
+                const photo = {
+                    id: Date.now() + Math.random(),
+                    image: data
+                };
+
+                photos.push(photo);
+
+                if (!savePhotos()) {
+                    photos.pop();
+                    break;
+                }
+
+            } catch (error) {
+                alert("Não foi possível carregar uma fotografia.");
+            }
+        }
+
+        input.value = "";
+        renderGallery();
+    });
+
+    renderGallery();
+})();
+</script>
 
 </body>
 </html>
