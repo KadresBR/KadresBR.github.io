@@ -1,198 +1,219 @@
-// NOSSO CANTINHO ❤️
+const STORAGE = {
+    couple: "nc_couple",
+    photos: "nc_photos",
+    letters: "nc_letters",
+    dates: "nc_dates",
+    music: "nc_music"
+};
 
-document.addEventListener("DOMContentLoaded", () => {
-
-    const form = document.getElementById("coupleForm");
-
-    // CADASTRO DO CASAL
-    if (form) {
-        form.addEventListener("submit", (event) => {
-            event.preventDefault();
-
-            const nameOne = document.getElementById("nameOne").value.trim();
-            const nameTwo = document.getElementById("nameTwo").value.trim();
-            const relationshipDate = document.getElementById("relationshipDate").value;
-
-            if (!nameOne || !nameTwo || !relationshipDate) {
-                alert("Preencha todos os campos!");
-                return;
-            }
-
-            const date = new Date(relationshipDate + "T00:00:00");
-
-            if (Number.isNaN(date.getTime()) || date > new Date()) {
-                alert("Informe uma data válida!");
-                return;
-            }
-
-            const couple = {
-                nameOne,
-                nameTwo,
-                relationshipDate,
-                createdAt: new Date().toISOString()
-            };
-
-            localStorage.setItem("nossoCantinho", JSON.stringify(couple));
-
-            window.location.href = "nosso-espaco.html";
-        });
+function getData(key, fallback) {
+    try {
+        const value = localStorage.getItem(key);
+        return value ? JSON.parse(value) : fallback;
+    } catch {
+        return fallback;
     }
+}
 
-    // PAINEL DO CASAL
-    const names = document.getElementById("coupleNames");
+function setData(key, value) {
+    try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+    } catch {
+        alert("Não foi possível salvar. O armazenamento pode estar cheio.");
+        return false;
+    }
+}
 
-    if (names) {
-        const couple = JSON.parse(
-            localStorage.getItem("nossoCantinho") || "null"
-        );
+function getCouple() {
+    return getData(STORAGE.couple, null);
+}
 
-        if (!couple) {
-            window.location.href = "criar-casal.html";
+function sairDoCantinho() {
+    window.location.href = "../index.html";
+}
+
+function formatDate(dateString) {
+    const [year, month, day] = dateString.split("-").map(Number);
+
+    return new Date(year, month - 1, day).toLocaleDateString("pt-BR");
+}
+
+/* CADASTRO */
+
+const coupleForm = document.getElementById("coupleForm");
+
+if (coupleForm) {
+    coupleForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const nameOne = document.getElementById("nameOne").value.trim();
+        const nameTwo = document.getElementById("nameTwo").value.trim();
+        const relationshipDate = document.getElementById("relationshipDate").value;
+
+        if (!nameOne || !nameTwo || !relationshipDate) {
+            alert("Preencha todos os campos.");
             return;
         }
 
-        names.textContent = `${couple.nameOne} & ${couple.nameTwo}`;
+        const selectedDate = new Date(relationshipDate + "T00:00:00");
 
-        const start = couple.relationshipDate.split("-").map(Number);
-        const startDate = new Date(start[0], start[1] - 1, start[2]);
-
-        const startLabel = document.getElementById("relationshipStart");
-
-        if (startLabel) {
-            startLabel.textContent =
-                `Desde ${startDate.toLocaleDateString("pt-BR")}`;
+        if (Number.isNaN(selectedDate.getTime()) || selectedDate > new Date()) {
+            alert("Escolha uma data válida, que não esteja no futuro.");
+            return;
         }
 
-        function atualizarContador() {
-            const now = new Date();
+        const couple = {
+            nameOne,
+            nameTwo,
+            relationshipDate,
+            createdAt: new Date().toISOString()
+        };
 
-            let cursor = new Date(startDate);
-            let years = 0;
-            let months = 0;
+        if (!setData(STORAGE.couple, couple)) return;
 
-            while (true) {
-                const next = new Date(cursor);
-                next.setFullYear(next.getFullYear() + 1);
+        window.location.href = "nosso-espaco.html";
+    });
+}
 
-                if (next <= now) {
-                    cursor = next;
-                    years++;
-                } else {
-                    break;
-                }
-            }
+/* ENTRADA */
 
-            while (true) {
-                const next = new Date(cursor);
-                next.setMonth(next.getMonth() + 1);
+const enterButton = document.getElementById("enterButton");
 
-                if (next <= now) {
-                    cursor = next;
-                    months++;
-                } else {
-                    break;
-                }
-            }
+if (enterButton) {
+    enterButton.addEventListener("click", function() {
+        if (getCouple()) {
+            window.location.href = "nosso-espaco.html";
+        } else {
+            alert("Este navegador ainda não possui um cantinho cadastrado.");
+            window.location.href = "criar-casal.html";
+        }
+    });
+}
 
-            const days = Math.floor(
-                (now - cursor) / (1000 * 60 * 60 * 24)
-            );
+/* PAINEL */
 
-            document.getElementById("relationshipCounter").textContent =
-                `${years} anos, ${months} meses e ${days} dias`;
+const coupleNames = document.getElementById("coupleNames");
+
+if (coupleNames) {
+    const couple = getCouple();
+
+    if (!couple) {
+        window.location.href = "criar-casal.html";
+    } else {
+        coupleNames.textContent = couple.nameOne + " & " + couple.nameTwo;
+
+        const start = document.getElementById("relationshipStart");
+        const counter = document.getElementById("relationshipCounter");
+
+        if (start) {
+            start.textContent = "Desde " + formatDate(couple.relationshipDate);
         }
 
-        atualizarContador();
-        setInterval(atualizarContador, 60000);
-    }
+        function updateCounter() {
+            const [year, month, day] = couple.relationshipDate.split("-").map(Number);
+            const beginning = new Date(year, month - 1, day);
+            const today = new Date();
 
-    // ATUALIZAR ANO DO RODAPÉ
-    const footerYear = document.querySelector("footer p");
+            let years = today.getFullYear() - beginning.getFullYear();
+            let months = today.getMonth() - beginning.getMonth();
+            let days = today.getDate() - beginning.getDate();
 
-    if (footerYear) {
-        footerYear.textContent =
-            `© ${new Date().getFullYear()} Nosso Cantinho`;
-    }
+            if (days < 0) {
+                months--;
+                const previousMonth = new Date(
+                    today.getFullYear(),
+                    today.getMonth(),
+                    0
+                );
+                days += previousMonth.getDate();
+            }
 
-});
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
 
-// SAIR DO ESPAÇO
-function sairDoCantinho() {
-    if (confirm("Deseja sair do seu cantinho?")) {
-        window.location.href = "../index.html";
+            if (counter) {
+                counter.textContent =
+                    years + " anos, " +
+                    months + " meses e " +
+                    days + " dias";
+            }
+        }
+
+        updateCounter();
+        setInterval(updateCounter, 60000);
     }
 }
-// GALERIA DE FOTOGRAFIAS
+
+/* GALERIA */
 
 const photoInput = document.getElementById("photoInput");
+const addPhotosButton = document.getElementById("addPhotosButton");
 const photoGallery = document.getElementById("photoGallery");
 
-if (photoInput && photoGallery) {
+if (photoInput && addPhotosButton && photoGallery) {
+    let photos = getData(STORAGE.photos, []);
 
-    let photos = JSON.parse(
-        localStorage.getItem("nossoCantinhoFotos") || "[]"
-    );
+    addPhotosButton.addEventListener("click", function() {
+        photoInput.click();
+    });
 
-    function savePhotos() {
-        localStorage.setItem(
-            "nossoCantinhoFotos",
-            JSON.stringify(photos)
-        );
-    }
-
-    function renderGallery() {
+    function renderPhotos() {
         photoGallery.innerHTML = "";
 
         if (photos.length === 0) {
-            photoGallery.innerHTML = `
-                <div class="empty-gallery">
-                    <span>♡</span>
-                    <p>Suas lembranças aparecerão aqui.</p>
-                </div>
-            `;
+            const empty = document.createElement("div");
+            empty.className = "empty-state";
+            empty.textContent = "Suas fotografias aparecerão aqui. ♡";
+            photoGallery.appendChild(empty);
             return;
         }
 
-        photos.forEach((photo) => {
-            const item = document.createElement("div");
+        photos.forEach(function(photo) {
+            const item = document.createElement("article");
             item.className = "photo-item";
 
-            const img = document.createElement("img");
-            img.src = photo.image;
-            img.alt = "Fotografia do casal";
+            const image = document.createElement("img");
+            image.src = photo.image;
+            image.alt = "Fotografia do casal";
 
-            const removeButton = document.createElement("button");
-            removeButton.textContent = "Excluir fotografia";
+            const remove = document.createElement("button");
+            remove.className = "action-button";
+            remove.textContent = "Excluir";
 
-            removeButton.addEventListener("click", () => {
-                photos = photos.filter(p => p.id !== photo.id);
-                savePhotos();
-                renderGallery();
+            remove.addEventListener("click", function() {
+                const updated = photos.filter(p => p.id !== photo.id);
+
+                if (setData(STORAGE.photos, updated)) {
+                    photos = updated;
+                    renderPhotos();
+                }
             });
 
-            item.appendChild(img);
-            item.appendChild(removeButton);
+            item.appendChild(image);
+            item.appendChild(remove);
             photoGallery.appendChild(item);
         });
     }
 
-    function compressImage(file) {
-        return new Promise((resolve, reject) => {
+    function compressPhoto(file) {
+        return new Promise(function(resolve, reject) {
             const reader = new FileReader();
 
-            reader.onload = () => {
+            reader.onload = function() {
                 const image = new Image();
 
-                image.onload = () => {
+                image.onload = function() {
                     const canvas = document.createElement("canvas");
-
                     const scale = Math.min(
                         1,
                         1000 / Math.max(image.width, image.height)
                     );
 
-                    canvas.width = image.width * scale;
-                    canvas.height = image.height * scale;
+                    canvas.width = Math.round(image.width * scale);
+                    canvas.height = Math.round(image.height * scale);
 
                     const context = canvas.getContext("2d");
 
@@ -204,9 +225,7 @@ if (photoInput && photoGallery) {
                         canvas.height
                     );
 
-                    resolve(
-                        canvas.toDataURL("image/jpeg", 0.72)
-                    );
+                    resolve(canvas.toDataURL("image/jpeg", 0.7));
                 };
 
                 image.onerror = reject;
@@ -218,41 +237,231 @@ if (photoInput && photoGallery) {
         });
     }
 
-    photoInput.addEventListener("change", async () => {
+    photoInput.addEventListener("change", async function() {
         const files = Array.from(photoInput.files);
 
         for (const file of files) {
             if (!file.type.startsWith("image/")) continue;
 
             try {
-                const compressed = await compressImage(file);
+                const image = await compressPhoto(file);
 
-                const newPhoto = {
-                    id: Date.now() + Math.random(),
-                    image: compressed
-                };
+                const updated = [
+                    ...photos,
+                    {
+                        id: Date.now() + Math.random(),
+                        image
+                    }
+                ];
 
-                photos.push(newPhoto);
+                if (!setData(STORAGE.photos, updated)) break;
 
-                try {
-                    savePhotos();
-                } catch (error) {
-                    photos.pop();
+                photos = updated;
+                renderPhotos();
 
-                    alert(
-                        "O armazenamento está cheio. Tente adicionar menos fotografias."
-                    );
-                    break;
-                }
-
-            } catch (error) {
-                alert("Não foi possível carregar uma das fotografias.");
+            } catch {
+                alert("Não foi possível carregar uma fotografia.");
             }
         }
 
         photoInput.value = "";
-        renderGallery();
     });
 
-    renderGallery();
+    renderPhotos();
+}
+
+/* CARTINHAS */
+
+const letterForm = document.getElementById("letterForm");
+const lettersList = document.getElementById("lettersList");
+
+if (letterForm && lettersList) {
+    let letters = getData(STORAGE.letters, []);
+
+    function renderLetters() {
+        lettersList.innerHTML = "";
+
+        if (letters.length === 0) {
+            lettersList.innerHTML =
+                '<div class="empty-state">Suas cartinhas aparecerão aqui. ♡</div>';
+            return;
+        }
+
+        letters.forEach(function(letter) {
+            const card = document.createElement("article");
+            card.className = "saved-card";
+
+            const title = document.createElement("h3");
+            title.textContent = letter.title;
+
+            const message = document.createElement("p");
+            message.textContent = letter.message;
+
+            const date = document.createElement("small");
+            date.textContent = letter.date;
+
+            const remove = document.createElement("button");
+            remove.className = "action-button";
+            remove.textContent = "Excluir";
+
+            remove.addEventListener("click", function() {
+                const updated = letters.filter(item => item.id !== letter.id);
+
+                if (setData(STORAGE.letters, updated)) {
+                    letters = updated;
+                    renderLetters();
+                }
+            });
+
+            card.append(title, message, date, remove);
+            lettersList.appendChild(card);
+        });
+    }
+
+    letterForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const title = document.getElementById("letterTitle").value.trim();
+        const message = document.getElementById("letterMessage").value.trim();
+
+        if (!title || !message) return;
+
+        const updated = [
+            {
+                id: Date.now(),
+                title,
+                message,
+                date: new Date().toLocaleDateString("pt-BR")
+            },
+            ...letters
+        ];
+
+        if (setData(STORAGE.letters, updated)) {
+            letters = updated;
+            letterForm.reset();
+            renderLetters();
+        }
+    });
+
+    renderLetters();
+}
+
+/* DATAS ESPECIAIS */
+
+const dateForm = document.getElementById("dateForm");
+const datesList = document.getElementById("datesList");
+
+if (dateForm && datesList) {
+    let dates = getData(STORAGE.dates, []);
+
+    function renderDates() {
+        datesList.innerHTML = "";
+
+        if (dates.length === 0) {
+            datesList.innerHTML =
+                '<div class="empty-state">Suas datas especiais aparecerão aqui. ♡</div>';
+            return;
+        }
+
+        dates.forEach(function(item) {
+            const card = document.createElement("article");
+            card.className = "saved-card";
+
+            const title = document.createElement("h3");
+            title.textContent = item.title;
+
+            const date = document.createElement("p");
+            date.textContent = formatDate(item.date);
+
+            const remove = document.createElement("button");
+            remove.className = "action-button";
+            remove.textContent = "Excluir";
+
+            remove.addEventListener("click", function() {
+                const updated = dates.filter(d => d.id !== item.id);
+
+                if (setData(STORAGE.dates, updated)) {
+                    dates = updated;
+                    renderDates();
+                }
+            });
+
+            card.append(title, date, remove);
+            datesList.appendChild(card);
+        });
+    }
+
+    dateForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const title = document.getElementById("specialTitle").value.trim();
+        const date = document.getElementById("specialDate").value;
+
+        if (!title || !date) return;
+
+        const updated = [
+            ...dates,
+            { id: Date.now(), title, date }
+        ];
+
+        if (setData(STORAGE.dates, updated)) {
+            dates = updated;
+            dateForm.reset();
+            renderDates();
+        }
+    });
+
+    renderDates();
+}
+
+/* MÚSICA */
+
+const musicForm = document.getElementById("musicForm");
+const musicDisplay = document.getElementById("musicDisplay");
+
+if (musicForm && musicDisplay) {
+    function renderMusic() {
+        const music = getData(STORAGE.music, null);
+        musicDisplay.innerHTML = "";
+
+        if (!music) {
+            musicDisplay.textContent = "Ainda não escolheram a música de vocês.";
+            return;
+        }
+
+        const title = document.createElement("h3");
+        title.textContent = music.title;
+
+        const link = document.createElement("a");
+        link.href = music.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Ouvir música ♡";
+
+        musicDisplay.append(title, link);
+    }
+
+    musicForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const title = document.getElementById("musicTitle").value.trim();
+        const url = document.getElementById("musicUrl").value.trim();
+
+        try {
+            const parsed = new URL(url);
+
+            if (!["https:", "http:"].includes(parsed.protocol)) {
+                throw new Error("URL inválida");
+            }
+
+            if (setData(STORAGE.music, { title, url })) {
+                renderMusic();
+                musicForm.reset();
+            }
+        } catch {
+            alert("Informe um endereço válido para a música.");
+        }
+    });
+
+    renderMusic();
 }
