@@ -1,26 +1,40 @@
-
 // NOSSO CANTINHO ❤️
 
-// Animação suave ao aparecerem os cartões
+// Criar e armazenar o espaço do casal
 document.addEventListener("DOMContentLoaded", () => {
 
-    const cards = document.querySelectorAll(".card");
+    const form = document.getElementById("coupleForm");
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
+    if (form) {
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const nameOne = document.getElementById("nameOne").value.trim();
+            const nameTwo = document.getElementById("nameTwo").value.trim();
+            const relationshipDate = document.getElementById("relationshipDate").value;
+
+            if (!nameOne || !nameTwo || !relationshipDate) {
+                alert("Preencha todos os campos!");
+                return;
             }
+
+            const couple = {
+                nameOne: nameOne,
+                nameTwo: nameTwo,
+                relationshipDate: relationshipDate,
+                createdAt: new Date().toISOString()
+            };
+
+            localStorage.setItem(
+                "nossoCantinho",
+                JSON.stringify(couple)
+            );
+
+            window.location.href = "nosso-espaco.html";
         });
-    }, {
-        threshold: 0.15
-    });
+    }
 
-    cards.forEach(card => {
-        observer.observe(card);
-    });
-
-    // Atualizar automaticamente o ano do rodapé
+    // Atualizar ano do rodapé
     const footerYear = document.querySelector("footer p");
 
     if (footerYear) {
