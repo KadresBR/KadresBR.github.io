@@ -3,109 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nosso Cantinho ❤️</title>
-
+    <title>Nosso espaço ♡</title>
     <link rel="stylesheet" href="../style.css">
-
-    <style>
-        .gallery-section {
-            padding: 65px 8%;
-            text-align: center;
-            background: #fff8fb;
-        }
-
-        .gallery-section h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 34px;
-            color: #553344;
-        }
-
-        .gallery-section p {
-            color: #987b89;
-            margin-top: 12px;
-        }
-
-        .gallery-upload {
-            margin: 30px auto;
-        }
-
-        #photoInput {
-            display: none;
-        }
-
-        #addPhotosButton {
-            display: inline-block;
-            padding: 16px 28px;
-            background: #ec70a2;
-            color: white;
-            border: none;
-            border-radius: 30px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        #addPhotosButton:active {
-            background: #d94c86;
-        }
-
-        #photoGallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 18px;
-            margin-top: 30px;
-        }
-
-        .photo-item {
-            background: white;
-            padding: 10px;
-            border-radius: 16px;
-            box-shadow: 0 5px 20px #d98aaa22;
-        }
-
-        .photo-item img {
-            width: 100%;
-            aspect-ratio: 1;
-            object-fit: cover;
-            border-radius: 10px;
-        }
-
-        .photo-item button {
-            margin-top: 10px;
-            padding: 9px 15px;
-            border: none;
-            border-radius: 20px;
-            background: #fff0f5;
-            color: #d94c86;
-            cursor: pointer;
-        }
-
-        .empty-gallery {
-            grid-column: 1 / -1;
-            padding: 35px;
-            border: 1px dashed #edb8cd;
-            border-radius: 18px;
-        }
-    </style>
 </head>
-
 <body>
 
 <header class="header">
     <a href="../index.html" class="logo">♡ Nosso Cantinho</a>
-    <button class="login" onclick="sairDoCantinho()">Sair</button>
+    <button class="logout-button" onclick="sairDoCantinho()">Sair</button>
 </header>
 
-<main class="couple-dashboard">
+<main>
 
     <section class="couple-hero">
-        <span class="tag">NOSSA HISTÓRIA DE AMOR</span>
+        <span class="eyebrow">NOSSA HISTÓRIA DE AMOR</span>
 
         <div class="heart-decoration">♡</div>
 
         <h1 id="coupleNames">Você & Seu Amor</h1>
 
-        <p>Um cantinho onde nossas lembranças vivem para sempre.</p>
+        <p>Um lugar onde nossas lembranças vivem.</p>
 
         <div class="counter-card">
             <span>Estamos juntos há</span>
@@ -116,56 +33,51 @@
 
     <section class="dashboard-section">
 
-        <h2>Nossas lembranças ♡</h2>
-        <p>Pequenos momentos, grandes histórias.</p>
+        <h2>Nosso universo ♡</h2>
+        <p class="section-subtitle">Tudo o que faz parte da nossa história.</p>
 
         <div class="dashboard-grid">
 
             <article class="dashboard-card">
-                <div class="card-icon">📸</div>
-                <h3>Nossa galeria</h3>
-                <p>Uma coleção dos nossos momentos favoritos.</p>
+                <div class="card-icon">📷</div>
+                <h3>Fotografias</h3>
+                <p>Momentos que queremos guardar.</p>
             </article>
 
             <article class="dashboard-card">
                 <div class="card-icon">💌</div>
                 <h3>Cartinhas</h3>
-                <p>Mensagens que merecem ser guardadas.</p>
-                <button onclick="alert('Cartinhas em construção!')">
-                    Abrir cartinhas
-                </button>
+                <p>Palavras que merecem permanecer.</p>
             </article>
 
             <article class="dashboard-card">
                 <div class="card-icon">🎵</div>
                 <h3>Nossa música</h3>
                 <p>A trilha sonora da nossa história.</p>
-                <button onclick="alert('Nossa música em construção!')">
-                    Ouvir música
-                </button>
             </article>
 
             <article class="dashboard-card">
                 <div class="card-icon">🎁</div>
                 <h3>Datas especiais</h3>
-                <p>Momentos que nunca queremos esquecer.</p>
-                <button onclick="alert('Datas especiais em construção!')">
-                    Ver datas
-                </button>
+                <p>Momentos importantes para nós.</p>
             </article>
 
         </div>
+
     </section>
 
     <section class="gallery-section">
 
         <h2>Nossas fotografias ♡</h2>
+        <p class="section-subtitle">Cada fotografia guarda um pedacinho da nossa história.</p>
 
-        <p>Momentos que merecem ser eternizados.</p>
+        <div style="margin: 30px 0;">
 
-        <div class="gallery-upload">
-
-            <button type="button" id="addPhotosButton">
+            <button
+                type="button"
+                id="addPhotosButton"
+                class="action-button"
+            >
                 + Adicionar fotografias
             </button>
 
@@ -174,164 +86,141 @@
                 id="photoInput"
                 accept="image/*"
                 multiple
+                hidden
             >
 
         </div>
 
-        <div id="photoGallery">
+        <div id="photoGallery" class="photo-gallery">
+            <div class="empty-state">
+                Suas fotografias aparecerão aqui. ♡
+            </div>
+        </div>
 
-            <div class="empty-gallery">
-                <p>Suas lembranças aparecerão aqui.</p>
+    </section>
+
+    <section class="content-section">
+
+        <h2>Nossas cartinhas ♡</h2>
+        <p class="section-subtitle">Mensagens que queremos guardar.</p>
+
+        <form id="letterForm" class="form-container" style="margin: 30px auto; text-align: left;">
+
+            <div class="form-group">
+                <label for="letterTitle">Título da cartinha</label>
+                <input
+                    id="letterTitle"
+                    type="text"
+                    maxlength="80"
+                    placeholder="Ex.: Para um dia especial"
+                    required
+                >
             </div>
 
-        </div>
+            <div class="form-group">
+                <label for="letterMessage">Sua mensagem</label>
+                <textarea
+                    id="letterMessage"
+                    rows="5"
+                    maxlength="3000"
+                    placeholder="Escreva sua mensagem..."
+                    required
+                ></textarea>
+            </div>
+
+            <button class="action-button" type="submit">
+                Guardar cartinha ♡
+            </button>
+
+        </form>
+
+        <div id="lettersList" class="saved-list"></div>
+
+    </section>
+
+    <section class="content-section">
+
+        <h2>Datas especiais ♡</h2>
+        <p class="section-subtitle">Datas que fazem parte da nossa história.</p>
+
+        <form id="dateForm" class="form-container" style="margin: 30px auto; text-align: left;">
+
+            <div class="form-group">
+                <label for="specialTitle">Nome da data</label>
+                <input
+                    id="specialTitle"
+                    type="text"
+                    maxlength="80"
+                    placeholder="Ex.: Nosso primeiro encontro"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="specialDate">Data</label>
+                <input
+                    id="specialDate"
+                    type="date"
+                    required
+                >
+            </div>
+
+            <button class="action-button" type="submit">
+                Guardar data ♡
+            </button>
+
+        </form>
+
+        <div id="datesList" class="saved-list"></div>
+
+    </section>
+
+    <section class="content-section">
+
+        <h2>A música de nós dois ♡</h2>
+        <p class="section-subtitle">Registrem a música que representa a história de vocês.</p>
+
+        <form id="musicForm" class="form-container" style="margin: 30px auto; text-align: left;">
+
+            <div class="form-group">
+                <label for="musicTitle">Nome da música</label>
+                <input
+                    id="musicTitle"
+                    type="text"
+                    maxlength="100"
+                    placeholder="Nome da música"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="musicUrl">Link da música</label>
+                <input
+                    id="musicUrl"
+                    type="url"
+                    placeholder="https://..."
+                    required
+                >
+            </div>
+
+            <button class="action-button" type="submit">
+                Salvar nossa música ♡
+            </button>
+
+        </form>
+
+        <div id="musicDisplay" class="music-box"></div>
 
     </section>
 
 </main>
 
 <footer>
-    Feito com ♡ para histórias que merecem ser lembradas.
+    <p>Nosso Cantinho ♡</p>
+    <small>Uma história, duas pessoas e muitas lembranças.</small>
 </footer>
 
 <script src="../script.js"></script>
-
-<script>
-(function () {
-    const button = document.getElementById("addPhotosButton");
-    const input = document.getElementById("photoInput");
-    const gallery = document.getElementById("photoGallery");
-
-    let photos = [];
-
-    try {
-        photos = JSON.parse(
-            localStorage.getItem("nossoCantinhoFotos") || "[]"
-        );
-    } catch (error) {
-        photos = [];
-    }
-
-    function savePhotos() {
-        try {
-            localStorage.setItem(
-                "nossoCantinhoFotos",
-                JSON.stringify(photos)
-            );
-            return true;
-        } catch (error) {
-            alert("O armazenamento está cheio. Remova algumas fotografias.");
-            return false;
-        }
-    }
-
-    function renderGallery() {
-        gallery.innerHTML = "";
-
-        if (photos.length === 0) {
-            const empty = document.createElement("div");
-            empty.className = "empty-gallery";
-            empty.textContent = "Suas lembranças aparecerão aqui.";
-            gallery.appendChild(empty);
-            return;
-        }
-
-        photos.forEach(function (photo) {
-            const item = document.createElement("div");
-            item.className = "photo-item";
-
-            const img = document.createElement("img");
-            img.src = photo.image;
-            img.alt = "Fotografia do casal";
-
-            const remove = document.createElement("button");
-            remove.textContent = "Excluir fotografia";
-
-            remove.addEventListener("click", function () {
-                photos = photos.filter(function (p) {
-                    return p.id !== photo.id;
-                });
-
-                if (savePhotos()) {
-                    renderGallery();
-                }
-            });
-
-            item.appendChild(img);
-            item.appendChild(remove);
-            gallery.appendChild(item);
-        });
-    }
-
-    button.addEventListener("click", function () {
-        input.click();
-    });
-
-    input.addEventListener("change", async function () {
-        const files = Array.from(input.files);
-
-        for (const file of files) {
-            if (!file.type.startsWith("image/")) continue;
-
-            try {
-                const data = await new Promise(function (resolve, reject) {
-                    const reader = new FileReader();
-
-                    reader.onload = function () {
-                        const img = new Image();
-
-                        img.onload = function () {
-                            const canvas = document.createElement("canvas");
-                            const scale = Math.min(
-                                1,
-                                1000 / Math.max(img.width, img.height)
-                            );
-
-                            canvas.width = img.width * scale;
-                            canvas.height = img.height * scale;
-
-                            const ctx = canvas.getContext("2d");
-
-                            ctx.drawImage(
-                                img, 0, 0,
-                                canvas.width, canvas.height
-                            );
-
-                            resolve(canvas.toDataURL("image/jpeg", 0.72));
-                        };
-
-                        img.onerror = reject;
-                        img.src = reader.result;
-                    };
-
-                    reader.onerror = reject;
-                    reader.readAsDataURL(file);
-                });
-
-                const photo = {
-                    id: Date.now() + Math.random(),
-                    image: data
-                };
-
-                photos.push(photo);
-
-                if (!savePhotos()) {
-                    photos.pop();
-                    break;
-                }
-
-            } catch (error) {
-                alert("Não foi possível carregar uma fotografia.");
-            }
-        }
-
-        input.value = "";
-        renderGallery();
-    });
-
-    renderGallery();
-})();
-</script>
 
 </body>
 </html>
